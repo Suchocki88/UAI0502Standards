@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Standards Alignment - Lesson 5.2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .lesson-info {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 1em;
+        }
+        .content {
+            padding: 40px;
+        }
+        .intro {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        .intro strong {
+            color: #667eea;
+        }
+        .standards-selector {
+            margin: 30px 0;
+        }
+        .standards-selector label {
+            display: block;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 5, Lesson 5.2: Probability in Action</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 5.2</strong> is a Lab Day where students conduct hands-on experiments with Alia to observe probability and confidence in action. Through four structured experiments (sports predictions, weather forecasts, personal interest scenarios, and questioning the lesson guide itself), students systematically document when AI is confident versus uncertain, ask follow-up questions to understand AI's reasoning process, and identify patterns in prediction quality. This experiential lesson develops scientific inquiry skills, critical evaluation of data-driven predictions, and metacognitive awareness about the universal challenges of making predictions with incomplete information.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - Math</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Common Core Math Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - Mathematics</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2 develops statistical reasoning through hands-on experimentation, observation, and data collection—core mathematical practices for understanding probability in real-world contexts.
+                    </div>
+
+                    <h3>Statistics & Probability (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.IC.A.1</div>
+                        <div class="standard-description">Understand statistics as a process for making inferences about population parameters based on a random sample from that population.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students observe how AI uses training data (samples) to make probabilistic predictions about new situations, documenting how confidence relates to data quality and availability.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.IC.B.6</div>
+                        <div class="standard-description">Evaluate reports based on data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Four experiments require students to evaluate AI predictions by examining both probability and confidence metrics, questioning reasoning, and identifying patterns in prediction quality.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.CP.A.1</div>
+                        <div class="standard-description">Describe events as subsets of a sample space using characteristics of the outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students observe AI categorizing possible outcomes (win/loss, rain/no rain) and assigning probabilities, connecting abstract probability concepts to concrete predictions.</div>
+                    </div>
+
+                    <h3>Mathematical Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MP.3</div>
+                        <div class="standard-description">Construct viable arguments and critique the reasoning of others.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students systematically question AI's reasoning through structured follow-up questions, critiquing the validity of predictions based on data availability and domain characteristics.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MP.4</div>
+                        <div class="standard-description">Model with mathematics.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students observe AI using mathematical models (probability calculations) to represent uncertain real-world situations, understanding models' strengths and limitations.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MP.5</div>
+                        <div class="standard-description">Use appropriate tools strategically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students use AI as a predictive tool, learning when it's appropriate (data-rich domains, stable patterns) versus when predictions should be questioned (novel scenarios, limited data).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2 develops hands-on scientific investigation skills and quantitative reasoning essential for Mississippi's emphasis on STEM preparation and data literacy.
+                    </div>
+
+                    <h3>Mathematics - Statistics & Probability</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS-HS.S.IC.1</div>
+                        <div class="standard-description">Understand that statistics can be used to gain information about a population by examining a sample of the population.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Weather and sports experiments demonstrate how AI uses historical data samples to make predictions, with confidence reflecting sample size and quality.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS-HS.S.IC.2</div>
+                        <div class="standard-description">Decide if a specified model is consistent with results from a given data-generating process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students evaluate whether AI's predictions are consistent with reality by comparing confidence levels across different prediction domains and timeframes.</div>
+                    </div>
+
+                    <h3>Career and Technical Education</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS-CTE.1</div>
+                        <div class="standard-description">Demonstrate employability skills including problem-solving, critical thinking, and data analysis.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Systematic experimentation and pattern identification develop workplace-ready skills for evaluating data-driven predictions across business, technology, and scientific contexts.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS-CTE.2</div>
+                        <div class="standard-description">Apply academic and technical skills in career-focused learning experiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students apply statistical reasoning to technology evaluation, preparing for careers using predictive analytics, business intelligence, and AI-assisted decision-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colorado Standards -->
+            <div id="colorado" class="standards-content">
+                <div class="standard-section">
+                    <h2>Colorado Academic Standards (CAS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2 develops inquiry-based scientific reasoning and critical evaluation of probabilistic claims, central to Colorado's emphasis on evidence-based decision-making.
+                    </div>
+
+                    <h3>Mathematics - Data Analysis, Statistics, and Probability</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MA.HS.DA.2.1</div>
+                        <div class="standard-description">Understand and evaluate random processes underlying statistical experiments.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Four experiments explore how AI handles different types of randomness and uncertainty, from predictable patterns (weather tomorrow) to unpredictable events (novel scenarios).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.HS.DA.3.1</div>
+                        <div class="standard-description">Make inferences and justify conclusions from sample surveys, experiments, and observational studies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Field journal reflections require students to make justified inferences about prediction quality based on systematic observation across four experiments.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.HS.DA.3.2</div>
+                        <div class="standard-description">Recognize the purposes of and differences among sample surveys, experiments, and observational studies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students conduct observational studies of AI behavior, documenting patterns without manipulating variables, developing understanding of scientific investigation methods.</div>
+                    </div>
+
+                    <h3>Science - Nature of Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.HS.1.1</div>
+                        <div class="standard-description">Ask questions, make observations, and gather information useful in the development and refinement of questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Structured follow-up questions in each experiment develop students' ability to refine initial observations into deeper understanding of AI prediction mechanisms.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGSS -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2 exemplifies scientific inquiry through systematic observation, questioning, and pattern identification—core practices across all scientific disciplines.
+                    </div>
+
+                    <h3>Science and Engineering Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.1</div>
+                        <div class="standard-description">Asking Questions and Defining Problems</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Each experiment requires students to ask systematic follow-up questions, developing scientific questioning skills essential for investigation and discovery.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.3</div>
+                        <div class="standard-description">Planning and Carrying Out Investigations</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Four structured experiments teach students to plan investigations, collect systematic observations, and document findings in field journals.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.4</div>
+                        <div class="standard-description">Analyzing and Interpreting Data</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students analyze probability and confidence data across experiments, identifying patterns in when AI predictions are strong versus weak based on domain characteristics.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.5</div>
+                        <div class="standard-description">Using Mathematics and Computational Thinking</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students work with probability percentages and confidence levels, interpreting numerical representations of uncertainty in computational predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.7</div>
+                        <div class="standard-description">Engaging in Argument from Evidence</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Field journal reflections require evidence-based arguments about prediction quality, supported by specific observations from experiments.</div>
+                    </div>
+
+                    <h3>Crosscutting Concepts</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.CC.1</div>
+                        <div class="standard-description">Patterns</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Core learning objective is identifying patterns: AI shows high confidence with abundant data and short timeframes, low confidence with novel scenarios and long timeframes.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.CC.2</div>
+                        <div class="standard-description">Cause and Effect</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students explore causal relationships between data availability (cause) and prediction confidence (effect), understanding why certain predictions are reliable.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2 develops critical evaluation skills essential for effective and responsible use of AI tools across learning and professional contexts.
+                    </div>
+
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1c. Use technology to seek feedback</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students learn to interpret AI predictions as probabilistic feedback, understanding confidence levels inform how much to trust and act on predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1d. Understand fundamental concepts</div>
+                        <div class="standard-description">Students understand the fundamental concepts of technology operations, demonstrate the ability to choose, use and troubleshoot current technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Systematic questioning reveals how AI prediction technology operates, developing troubleshooting skills for evaluating when AI outputs are reliable.</div>
+                    </div>
+
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3b. Evaluate the accuracy and credibility of sources</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Four experiments develop systematic evaluation frameworks for AI predictions, assessing credibility through probability, confidence, and data availability analysis.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3d. Build knowledge by exploring real-world issues</div>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Sports, weather, and personal interest experiments connect probability concepts to authentic decision-making contexts students encounter daily.</div>
+                    </div>
+
+                    <h3>5. Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5b. Collect and analyze data</div>
+                        <div class="standard-description">Students collect data or identify relevant data sets, use digital tools to analyze them.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Field journals document probability and confidence data across experiments, enabling pattern analysis about AI prediction quality.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5d. Understand how automation works</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Follow-up questions reveal AI's algorithmic process for calculating predictions, developing understanding of automated decision-making systems.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2 develops understanding of how computational systems quantify uncertainty and how users should critically evaluate algorithm outputs.
+                    </div>
+
+                    <h3>Data & Analysis (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-11</div>
+                        <div class="standard-description">Create interactive data visualizations using software tools to help others better understand real-world phenomena.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students observe how AI visualizes uncertainty through probability and confidence metrics, understanding how dual numbers communicate prediction quality more effectively than single values.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-12</div>
+                        <div class="standard-description">Create computational models that represent relationships among different elements of data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students explore how AI models relationships in training data to generate predictions, observing how model confidence reflects data quality.</div>
+                    </div>
+
+                    <h3>Algorithms & Programming (Grades 9-12)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Sports, weather, and personal interest experiments demonstrate AI prediction systems across diverse applications from entertainment to meteorology to daily planning.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-16</div>
+                        <div class="standard-description">Demonstrate code reuse by creating programming solutions using libraries and APIs.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students interact with AI as an API that returns probabilistic predictions, learning to interpret and evaluate computational outputs for decision-making.</div>
+                    </div>
+
+                    <h3>Impacts of Computing (Grades 9-12)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Experiment 4's meta-moment develops awareness that prediction systems (human and AI) shape decisions across society, requiring critical evaluation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.2's inquiry-based experimentation aligns with C3's emphasis on developing questions, gathering evidence through investigation, and communicating reasoned conclusions.
+                    </div>
+
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.2.9-12</div>
+                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students discover disagreement between predictions and reality, understanding that probabilistic systems don't claim certainty—a crucial concept for interpreting expert predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students learn which prediction domains yield reliable AI outputs (data-rich, stable patterns) versus unreliable outputs (novel scenarios, limited data).</div>
+                    </div>
+
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources while using origin, authority, structure, context, and corroborative value to guide selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Students evaluate AI predictions as information sources by examining confidence levels (authority measure) and questioning underlying data (origin and context).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to detect inconsistencies in evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Comparing predictions across four experiments reveals inconsistencies in AI confidence, teaching students to identify patterns in evidence quality.</div>
+                    </div>
+
+                    <h3>Dimension 4: Communicating Conclusions</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Field journal reflections require evidence-based arguments about prediction quality, supported by specific probability and confidence data from experiments.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.2 Alignment:</strong> Experiment 4's meta-moment requires students to evaluate human predictions (lesson timing) using same framework as AI predictions, demonstrating transferable critical thinking.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
